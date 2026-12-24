@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codebase QA</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="code.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="home" href="/" aria-label="All products">◂</a><strong>Codebase QA</strong>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#new">Add project</a></nav>
+  <div class="who" id="who"></div>
+</header>
+<p id="message" role="status" aria-live="polite"></p>
+<main id="projects-view" class="page" hidden>
+  <h1>Projects</h1>
+  <div class="scroll"><table><thead><tr><th scope="col">Project</th><th scope="col">Files</th><th scope="col">State</th><th scope="col">Uploaded</th></tr></thead><tbody id="projects"></tbody></table></div>
+  <div class="row"><button id="older-projects" type="button" hidden>Show older</button></div>
+</main>
+<main id="new-view" class="page" hidden>
+  <h1>Add a project</h1>
+  <p>Upload a zip of the source code, up to 5 MB. Your code is read, never run.</p>
+  <form id="new-form" class="stack">
+    <label>Zip file <input name="file" type="file" accept=".zip,application/zip" required aria-describedby="zip-help"></label>
+    <p id="zip-help" class="soft">In a Git repository, <code>git archive -o code.zip HEAD</code> makes one without dependencies. “Download ZIP” on GitHub works too.</p>
+    <label>Name <input name="name" maxlength="200" placeholder="Taken from the file name if empty"></label>
+    <p class="soft">Hidden files, dependencies and files with private names are skipped. Passwords and keys that we recognize are removed before saving. Check your code for others first.</p>
+    <div class="row"><button class="main">Upload</button><button id="sample" type="button">Use a sample shop</button></div>
+  </form>
+</main>
+<main id="project-view" class="page wide" hidden>
+  <h1 id="title"></h1>
+  <p id="state"></p>
+  <div class="split">
+    <div>
+      <div role="tablist" aria-label="Project">
+        <button role="tab" type="button" id="tab-ask" aria-controls="panel-ask">Ask</button>
+        <button role="tab" type="button" id="tab-symbols" aria-controls="panel-symbols">Definitions</button>
+        <button role="tab" type="button" id="tab-history" aria-controls="panel-history">History</button>
+        <button role="tab" type="button" id="tab-upload" aria-controls="panel-upload">Upload</button>
+      </div>
+      <div role="tabpanel" id="panel-ask" aria-labelledby="tab-ask">
+        <form id="ask-form" class="stack">
+          <label>What do you want to know? <textarea name="text" rows="3" minlength="3" maxlength="2000" required placeholder="What happens when a payment times out?"></textarea></label>
+          <div class="row"><button class="main" value="answer">Answer with AI</button><button value="find">Only find code</button></div>
+          <small>“Answer with AI” sends the code that is found to Anthropic.</small>
+        </form>
+        <div id="result"></div>
+      </div>
+      <div role="tabpanel" id="panel-symbols" aria-labelledby="tab-symbols">
+        <div class="stack"><label>Filter functions, methods and classes <input id="filter" type="search" maxlength="200"></label></div>
+        <div id="symbols"></div>
+        <div class="row"><button id="more-symbols" type="button" hidden>Show more</button></div>
+      </div>
+      <div role="tabpanel" id="panel-history" aria-labelledby="tab-history">
+        <ul id="history" class="list"></ul>
+        <div class="row"><button id="older-questions" type="button" hidden>Show older</button></div>
+      </div>
+      <div role="tabpanel" id="panel-upload" aria-labelledby="tab-upload">
+        <dl id="facts"></dl>
+        <form id="upload-form" class="stack">
+          <label>New version, as a zip <input name="file" type="file" accept=".zip,application/zip" required></label>
+          <p class="soft">This replaces all code. Past answers stay, and are marked when their files changed.</p>
+          <div class="row"><button class="main">Upload new version</button><button id="delete" type="button">Delete project</button></div>
+        </form>
+      </div>
+    </div>
+    <section id="reader" aria-label="Source code">
+      <div class="row"><strong id="where">No file open</strong><button id="up" type="button" hidden>Earlier</button><button id="down" type="button" hidden>Later</button></div>
+      <p id="reader-note" class="soft">Choose a result to read its code here.</p>
+      <ol id="code" tabindex="0" aria-label="Lines"></ol>
+    </section>
+  </div>
+</main>
+</body>
+</html>
