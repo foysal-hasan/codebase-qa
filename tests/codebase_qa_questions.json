@@ -1,0 +1,22 @@
+[
+ {"q": "Where is charge_card defined?", "expect": ["shop/payments.py#PaymentClient.charge_card"], "type": "symbol"},
+ {"q": "What does Cart.total do?", "expect": ["shop/cart.py#Cart.total"], "type": "symbol"},
+ {"q": "Show me requestJson", "expect": ["web/api.js#requestJson"], "type": "symbol"},
+ {"q": "Who writes to the outbox?", "expect": ["shop/notify.py#queue_email"], "type": "keyword"},
+ {"q": "How is a percentage coupon applied?", "expect": ["shop/pricing.py#apply_discount"], "type": "keyword"},
+ {"q": "How is sales tax rounded?", "expect": ["shop/pricing.py#sales_tax"], "type": "keyword"},
+ {"q": "How do we reserve stock?", "expect": ["shop/orders.py#reserve_stock"], "type": "keyword"},
+ {"q": "How are passwords hashed?", "expect": ["shop/accounts.py#hash_password"], "type": "keyword"},
+ {"q": "Where are pending emails sent from?", "expect": ["shop/notify.py#deliver_pending"], "type": "keyword"},
+ {"q": "Why do we use integer cents instead of floats?", "expect": ["docs/architecture.md#Money"], "type": "keyword"},
+ {"q": "What stops a customer from paying twice if the network drops?", "expect": ["shop/payments.py#PaymentClient.charge_card"], "type": "meaning"},
+ {"q": "What happens after too many wrong sign-in attempts?", "expect": ["shop/accounts.py#login"], "type": "meaning"},
+ {"q": "How do I undo a bad deployment?", "expect": ["README.md#Releasing"], "type": "meaning"},
+ {"q": "Can someone get their money back?", "expect": ["shop/payments.py#PaymentClient.refund", "shop/orders.py#cancel_order"], "type": "meaning"},
+ {"q": "How do we avoid sending a query on every key press?", "expect": ["web/api.js#debounce"], "type": "meaning"},
+ {"q": "How long do users stay logged in?", "expect": ["shop/accounts.py#login", "shop/accounts.py#shop/accounts.py"], "type": "meaning"},
+ {"q": "What is the checkout process from start to finish?", "expect": ["shop/orders.py#place_order"], "type": "meaning"},
+ {"q": "Which part shows prices as dollars in the browser?", "expect": ["web/cart-view.js#formatCents"], "type": "meaning"},
+ {"q": "How does the front end react to an expired session?", "expect": ["web/api.js#requestJson"], "type": "meaning"},
+ {"q": "What prevents selling more items than we have?", "expect": ["shop/orders.py#reserve_stock"], "type": "meaning"}
+]
